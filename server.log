@@ -1,0 +1,200 @@
+2026-05-10 03:04:31,717  WARNING   Created default user: admin / admin123 — CHANGE THIS!
+2026-05-10 03:04:31,718  INFO      Starting FILESERVER/1.0 on 0.0.0.0:5000
+2026-05-10 03:04:31,718  INFO      Shared directory: E:\Zoho\shared_files
+2026-05-10 03:04:31,732  INFO      Users: ['admin']
+2026-05-10 03:04:31,732  INFO      Press Ctrl+C to stop.
+2026-05-10 03:05:58,178  INFO      [CONNECT] 127.0.0.1
+2026-05-10 03:05:58,180  INFO      [AUTH OK] 127.0.0.1 → admin
+2026-05-10 03:06:46,251  INFO      [DISCONNECT] 127.0.0.1 (connection dropped)
+2026-05-10 03:06:46,251  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-10 03:07:00,361  INFO      [CONNECT] 127.0.0.1
+2026-05-10 03:07:00,363  INFO      [AUTH OK] 127.0.0.1 → admin
+2026-05-10 03:09:56,074  INFO      [DISCONNECT] 127.0.0.1 (connection dropped)
+2026-05-10 03:09:56,074  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-10 03:10:04,904  INFO      [CONNECT] 127.0.0.1
+2026-05-10 03:10:04,906  INFO      [AUTH OK] 127.0.0.1 → admin
+2026-05-10 03:11:04,705  INFO      [DISCONNECT] 127.0.0.1 (connection dropped)
+2026-05-10 03:11:04,706  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-10 03:11:12,003  INFO      [CONNECT] 127.0.0.1
+2026-05-10 03:11:12,006  INFO      [AUTH OK] 127.0.0.1 → admin
+2026-05-10 03:11:54,316  INFO      Server stopped.
+2026-05-10 03:11:56,329  INFO      Starting FILESERVER/1.0 on 0.0.0.0:5000
+2026-05-10 03:11:56,329  INFO      Shared directory: E:\Zoho\shared_files
+2026-05-10 03:11:56,330  INFO      Users: ['admin']
+2026-05-10 03:11:56,330  INFO      Press Ctrl+C to stop.
+2026-05-10 03:12:27,413  INFO      [CONNECT] 127.0.0.1
+2026-05-10 03:12:27,416  INFO      [AUTH OK] 127.0.0.1 → admin
+2026-05-10 03:12:59,214  INFO      [DISCONNECT] 127.0.0.1 (connection dropped)
+2026-05-10 03:12:59,215  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-10 03:13:15,369  INFO      Starting FILESERVER/1.0 on 0.0.0.0:9000
+2026-05-10 03:13:15,370  INFO      Shared directory: E:\Zoho\shared_files
+2026-05-10 03:13:15,370  INFO      Users: ['admin']
+2026-05-10 03:13:15,371  INFO      Press Ctrl+C to stop.
+2026-05-10 03:13:26,016  INFO      Server stopped.
+2026-05-10 03:14:11,730  INFO      Server stopped.
+2026-05-10 03:14:13,200  INFO      Starting FILESERVER/1.0 on 0.0.0.0:5000
+2026-05-10 03:14:13,201  INFO      Shared directory: E:\Zoho\shared_files
+2026-05-10 03:14:13,202  INFO      Users: ['admin']
+2026-05-10 03:14:13,202  INFO      Press Ctrl+C to stop.
+2026-05-10 03:14:25,559  INFO      [CONNECT] 127.0.0.1
+2026-05-10 03:14:25,562  INFO      [AUTH OK] 127.0.0.1 → admin
+2026-05-10 03:17:03,840  INFO      Server stopped.
+2026-05-10 03:17:05,856  INFO      Starting FILESERVER/1.0 on 0.0.0.0:5000
+2026-05-10 03:17:05,857  INFO      Shared directory: E:\Zoho\shared_files
+2026-05-10 03:17:05,857  INFO      Users: ['admin']
+2026-05-10 03:17:05,858  INFO      Press Ctrl+C to stop.
+2026-05-10 03:17:20,490  INFO      [CONNECT] 127.0.0.1
+2026-05-10 03:17:20,493  INFO      [AUTH OK] 127.0.0.1 -> admin token=301b2f8a-2cf4-43f9-8815-e90046e77b4a
+2026-05-10 03:17:30,485  INFO      [UPLOAD] 127.0.0.1/admin → DTRM TA1.pdf (511,461 bytes)
+2026-05-10 03:19:16,503  INFO      Server stopped.
+2026-05-10 03:19:18,827  INFO      Starting FILESERVER/1.0 on 0.0.0.0:5000
+2026-05-10 03:19:18,828  INFO      Shared directory: E:\Zoho\shared_files
+2026-05-10 03:19:18,829  INFO      Users: ['admin']
+2026-05-10 03:19:18,829  INFO      Press Ctrl+C to stop.
+2026-05-10 03:19:31,145  INFO      [CONNECT] 127.0.0.1
+2026-05-10 03:19:31,170  INFO      [AUTH OK] 127.0.0.1 -> admin token=c33cfd95-a0a2-4508-86e3-8ac85caf46ac
+2026-05-10 03:19:37,878  INFO      [UPLOAD] 127.0.0.1/admin → TA-1DTRM.pdf (174,171 bytes)
+2026-05-10 03:19:49,330  INFO      [MKDIR] 127.0.0.1/admin created u
+2026-05-10 03:19:58,245  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-10 03:20:02,906  INFO      [CONNECT] 127.0.0.1
+2026-05-10 03:20:02,908  INFO      [AUTH OK] 127.0.0.1 -> admin token=23a6aed4-9797-4f73-8d45-403da080f632
+2026-05-10 03:22:18,186  INFO      Server stopped.
+2026-05-10 03:22:20,145  INFO      Starting FILESERVER/1.0 on 0.0.0.0:5000
+2026-05-10 03:22:20,146  INFO      Shared directory: E:\Zoho\shared_files
+2026-05-10 03:22:20,147  INFO      Users: ['admin']
+2026-05-10 03:22:20,147  INFO      Press Ctrl+C to stop.
+2026-05-10 03:22:31,243  INFO      [CONNECT] 127.0.0.1
+2026-05-10 03:22:31,266  INFO      [AUTH OK] 127.0.0.1 -> admin token=539d799e-a5b5-4d04-a923-bb1891382dc6
+2026-05-10 03:22:37,468  INFO      [UPLOAD] 127.0.0.1/admin → DTRM TA1.pdf (511,461 bytes)
+2026-05-10 03:22:44,421  INFO      [MKDIR] 127.0.0.1/admin created 1
+2026-05-10 03:23:33,328  INFO      Server stopped.
+2026-05-10 03:23:35,025  INFO      Starting FILESERVER/1.0 on 0.0.0.0:5000
+2026-05-10 03:23:35,026  INFO      Shared directory: E:\Zoho\shared_files
+2026-05-10 03:23:35,027  INFO      Users: ['admin']
+2026-05-10 03:23:35,028  INFO      Press Ctrl+C to stop.
+2026-05-10 03:23:48,613  INFO      [CONNECT] 127.0.0.1
+2026-05-10 03:23:48,615  INFO      [AUTH OK] 127.0.0.1 -> admin token=a87ba25a-1f20-45b2-bb1e-f5601a9776af
+2026-05-10 03:23:55,098  INFO      [UPLOAD] 127.0.0.1/admin → HCI_TA.pdf (132,649 bytes)
+2026-05-10 03:23:58,043  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-10 03:25:57,534  INFO      [CONNECT] 127.0.0.1
+2026-05-10 03:25:57,545  INFO      [AUTH OK] 127.0.0.1 -> admin token=e34fb7fa-85a6-4889-871f-a47518c02a41
+2026-05-10 03:26:08,013  INFO      [DELETE] 127.0.0.1/admin removed HCI_TA.pdf
+2026-05-10 03:36:44,406  INFO      [DISCONNECT] 127.0.0.1 (connection dropped)
+2026-05-10 03:36:44,406  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-10 14:21:53,729  INFO      Starting FILESERVER/1.0 on 0.0.0.0:5000
+2026-05-10 14:21:53,734  INFO      Shared directory: E:\Zoho\shared_files
+2026-05-10 14:21:53,736  INFO      Users: ['admin']
+2026-05-10 14:21:53,737  INFO      Press Ctrl+C to stop.
+2026-05-10 14:24:25,602  INFO      [CONNECT] 127.0.0.1
+2026-05-10 14:24:25,604  INFO      [AUTH OK] 127.0.0.1 -> admin token=47136d90-38b8-4306-8392-2b4baacc3a57
+2026-05-10 14:26:15,609  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-10 14:39:13,495  INFO      Server stopped.
+2026-05-10 14:39:15,947  INFO      Starting FILESERVER/1.0 on 0.0.0.0:5000
+2026-05-10 14:39:15,947  INFO      Shared directory: E:\Zoho\shared_files
+2026-05-10 14:39:15,948  INFO      Users: ['admin']
+2026-05-10 14:39:15,948  INFO      Press Ctrl+C to stop.
+2026-05-10 14:47:19,795  INFO      Server stopped.
+2026-05-10 14:47:21,838  INFO      Starting FILESERVER/1.0 on 0.0.0.0:5000
+2026-05-10 14:47:21,839  INFO      Shared directory: E:\Zoho\shared_files
+2026-05-10 14:47:21,839  INFO      Users: ['admin']
+2026-05-10 14:47:21,840  INFO      Press Ctrl+C to stop.
+2026-05-10 19:59:30,294  INFO      Server stopped.
+2026-05-10 19:59:34,270  INFO      Starting FILESERVER/1.0 on 0.0.0.0:5000
+2026-05-10 19:59:34,271  INFO      Shared directory: E:\Zoho\shared_files
+2026-05-10 19:59:34,272  INFO      Users: ['admin']
+2026-05-10 19:59:34,272  INFO      Press Ctrl+C to stop.
+2026-05-10 20:01:55,168  INFO      [CONNECT] 127.0.0.1
+2026-05-10 20:01:55,171  INFO      [AUTH OK] 127.0.0.1 -> admin token=582c5ea5-659c-43bd-b22a-5104f5d764d5
+2026-05-10 20:04:28,495  INFO      [UPLOAD] 127.0.0.1/admin → HWI Collated Mock Questions - SET 1.pdf (4,612,525 bytes)
+2026-05-10 20:04:36,392  INFO      [DOWNLOAD] 127.0.0.1/admin ← DTRM TA1.pdf (511,461 bytes)
+2026-05-10 20:05:04,464  INFO      [DELETE] 127.0.0.1/admin removed 1
+2026-05-10 22:22:09,885  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-14 20:07:58,583  INFO      Starting FILESERVER/1.0 on 0.0.0.0:5000
+2026-05-14 20:07:58,584  INFO      Shared directory: E:\Zoho\shared_files
+2026-05-14 20:07:58,584  INFO      Users: ['admin']
+2026-05-14 20:07:58,585  INFO      Press Ctrl+C to stop.
+2026-05-14 20:08:22,405  INFO      [CONNECT] 127.0.0.1
+2026-05-14 20:08:22,407  INFO      [AUTH OK] 127.0.0.1 -> admin token=199d11de-074c-4e68-9f3f-f72c443b2d19
+2026-05-23 22:33:01,360  INFO      Starting FILESERVER/1.0 on 0.0.0.0:5000
+2026-05-23 22:33:01,361  INFO      Shared directory: E:\Zoho\shared_files
+2026-05-23 22:33:01,362  INFO      Users: ['admin']
+2026-05-23 22:33:01,362  INFO      Press Ctrl+C to stop.
+2026-05-23 22:34:27,406  INFO      [CONNECT] 127.0.0.1
+2026-05-23 22:34:27,411  WARNING   [AUTH FAIL] 127.0.0.1 username=admin
+2026-05-23 22:34:27,411  INFO      [CLOSE] 127.0.0.1 user=None
+2026-05-23 22:35:48,228  INFO      [CONNECT] 127.0.0.1
+2026-05-23 22:35:48,230  WARNING   [AUTH FAIL] 127.0.0.1 username=admin
+2026-05-23 22:35:48,230  INFO      [CLOSE] 127.0.0.1 user=None
+2026-05-23 22:38:42,608  INFO      [CONNECT] 127.0.0.1
+2026-05-23 22:38:42,628  INFO      [AUTH OK] 127.0.0.1 -> admin token=9aba5daf-4b9d-4f2a-8c12-7fa9142e557d
+2026-05-23 22:42:58,394  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-24 20:05:08,905  INFO      Starting FILESERVER/1.0 on 0.0.0.0:5000
+2026-05-24 20:05:08,907  INFO      Shared directory: E:\Zoho\shared_files
+2026-05-24 20:05:08,908  INFO      Users: ['admin']
+2026-05-24 20:05:08,908  INFO      Press Ctrl+C to stop.
+2026-05-24 20:06:20,441  INFO      Server stopped.
+2026-05-24 20:06:23,069  INFO      Starting FILESERVER/1.0 on 0.0.0.0:5000
+2026-05-24 20:06:23,070  INFO      Shared directory: E:\Zoho\shared_files
+2026-05-24 20:06:23,070  INFO      Users: ['admin']
+2026-05-24 20:06:23,070  INFO      Press Ctrl+C to stop.
+2026-05-24 20:07:03,726  INFO      [CONNECT] 127.0.0.1
+2026-05-24 20:07:03,729  INFO      [AUTH OK] 127.0.0.1 -> admin token=4375eb4e-b96b-4c63-b50b-25d5d279a221
+2026-05-24 20:12:50,958  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-24 20:13:07,295  INFO      [CONNECT] 127.0.0.1
+2026-05-24 20:13:07,297  INFO      [AUTH OK] 127.0.0.1 -> admin token=c7a0339a-37a7-4fc7-9ac3-726f3130afa2
+2026-05-24 20:13:07,417  INFO      [DISCONNECT] 127.0.0.1 (connection dropped)
+2026-05-24 20:13:07,417  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-24 20:13:26,002  INFO      [CONNECT] 127.0.0.1
+2026-05-24 20:13:26,004  INFO      [AUTH OK] 127.0.0.1 -> admin token=e355e556-3b86-40d5-8053-c7d73d425ea5
+2026-05-24 20:22:24,278  INFO      [DISCONNECT] 127.0.0.1 (connection dropped)
+2026-05-24 20:22:24,279  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-24 20:23:26,010  INFO      [CONNECT] 127.0.0.1
+2026-05-24 20:23:26,026  INFO      [AUTH OK] 127.0.0.1 -> admin token=dac1ef13-cf19-4006-aaea-2b0d28d6afe5
+2026-05-24 20:28:37,562  INFO      [UPLOAD] 127.0.0.1/admin → Active and Passive Reinforcement Learning and Generalization in Reinforcement Learnin1.pdf (512,400 bytes)
+2026-05-24 20:31:50,057  INFO      [MKDIR] 127.0.0.1/admin created r
+2026-05-24 20:34:28,501  INFO      [DOWNLOAD] 127.0.0.1/admin ← DTRM TA1.pdf (511,461 bytes)
+2026-05-24 20:43:30,717  INFO      [DISCONNECT] 127.0.0.1 (connection dropped)
+2026-05-24 20:43:30,718  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-24 20:47:01,285  INFO      [CONNECT] 127.0.0.1
+2026-05-24 20:47:01,288  INFO      [AUTH OK] 127.0.0.1 -> admin token=375377f8-768f-4b6c-b32f-645e475eb65d
+2026-05-24 20:47:12,703  INFO      [DOWNLOAD] 127.0.0.1/admin ← TA-1DTRM.pdf (174,171 bytes)
+2026-05-28 00:00:47,043  INFO      Starting FILESERVER/2.0 on 0.0.0.0:5000
+2026-05-28 00:00:47,046  INFO        TLS=False  Quota=0MB  Versioning=ON  Compression=ON
+2026-05-28 00:00:47,047  INFO        Features: share_links rate_limit live_events checksum copy search roles
+2026-05-28 00:01:07,291  INFO      [AUTH OK] 127.0.0.1 -> admin role=user
+2026-05-28 00:01:24,358  INFO      [CLOSE] 127.0.0.1 user=None
+2026-05-28 00:01:40,205  INFO      [CLOSE] 127.0.0.1 user=None
+2026-05-28 00:01:42,433  INFO      [CLOSE] 127.0.0.1 user=None
+2026-05-28 00:14:02,596  INFO      [DISCONNECT] 127.0.0.1
+2026-05-28 00:14:02,597  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-28 00:14:05,358  INFO      Server stopped.
+2026-05-28 00:14:07,026  INFO      Starting FILESERVER/2.0 on 0.0.0.0:5000
+2026-05-28 00:14:07,026  INFO        TLS=False  Quota=0MB  Versioning=ON  Compression=ON
+2026-05-28 00:14:07,026  INFO        Features: share_links rate_limit live_events checksum copy search roles
+2026-05-28 00:14:16,854  INFO      [AUTH OK] 127.0.0.1 -> admin role=user
+2026-05-28 00:14:29,407  INFO      [UPLOAD] 127.0.0.1/admin -> Copy of Cattle Breed Classifier - Colab.pdf (685314B) md5=4f5fdfae
+2026-05-28 00:14:37,214  INFO      [CLOSE] 127.0.0.1 user=None
+2026-05-28 00:14:44,466  INFO      [UPLOAD] 127.0.0.1/admin -> Question Bank- West.pdf (6788662B) md5=180b292d
+2026-05-28 00:15:43,072  INFO      [CLOSE] 127.0.0.1 user=None
+2026-05-28 00:33:03,402  INFO      Server stopped.
+2026-05-28 00:33:24,689  INFO      Starting FILESERVER/2.0 on 0.0.0.0:5000
+2026-05-28 00:33:24,690  INFO        TLS=False  Quota=0MB  Versioning=ON  Compression=ON
+2026-05-28 00:33:24,690  INFO        Features: share_links rate_limit live_events checksum copy search roles
+2026-05-28 00:33:34,071  INFO      [AUTH OK] 127.0.0.1 -> admin role=user
+2026-05-28 00:42:13,621  INFO      Server stopped.
+2026-05-28 00:47:57,951  INFO      Starting FILESERVER/2.0 on 0.0.0.0:5000
+2026-05-28 00:47:57,951  INFO        TLS=False  Quota=0MB  Versioning=ON  Compression=ON
+2026-05-28 00:47:57,951  INFO        Features: share_links rate_limit live_events checksum copy search roles
+2026-05-28 00:49:49,385  INFO      Starting FILESERVER/2.0 on 0.0.0.0:5000
+2026-05-28 00:49:49,386  INFO        TLS=False  Quota=0MB  Versioning=ON  Compression=ON
+2026-05-28 00:49:49,386  INFO        Features: share_links rate_limit live_events checksum copy search roles
+2026-05-28 00:52:27,618  INFO      Starting FILESERVER/2.0 on 0.0.0.0:5000
+2026-05-28 00:52:27,618  INFO        TLS=False  Quota=0MB  Versioning=ON  Compression=ON
+2026-05-28 00:52:27,619  INFO        Features: share_links rate_limit live_events checksum copy search roles
+2026-05-28 01:07:58,247  INFO      Server stopped.
+2026-05-28 01:08:00,225  INFO      Starting FILESERVER/2.0 on 0.0.0.0:5000
+2026-05-28 01:08:00,225  INFO        TLS=False  Quota=0MB  Versioning=ON  Compression=ON
+2026-05-28 01:08:00,226  INFO        Features: share_links rate_limit live_events checksum copy search roles
+2026-05-28 01:09:15,013  INFO      Starting FILESERVER/2.0 on 0.0.0.0:5000
+2026-05-28 01:09:15,013  INFO        TLS=False  Quota=0MB  Versioning=ON  Compression=ON
+2026-05-28 01:09:15,013  INFO        Features: share_links rate_limit live_events checksum copy search roles
