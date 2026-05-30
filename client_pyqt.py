@@ -70,7 +70,7 @@ QWidget {
 QFrame#card {
     background: #1a1a2e;
     border: 1px solid #2e2e4e;
-    border-radius: 10px;
+    border-radius: 4px;
 }
 QFrame#topbar {
     background: #141428;
@@ -85,7 +85,7 @@ QPushButton {
     background: #1e1e32;
     color: #c8c8e8;
     border: 1px solid #2e2e4e;
-    border-radius: 7px;
+    border-radius: 3px;
     padding: 7px 16px;
     font-weight: 500;
 }
@@ -116,7 +116,7 @@ QPushButton#success:hover { background: #4ade8035; }
 QLineEdit {
     background: #1a1a2e;
     border: 1px solid #2e2e4e;
-    border-radius: 7px;
+    border-radius: 3px;
     padding: 8px 12px;
     color: #e2e8f0;
     selection-background-color: #7c6af7;
@@ -174,8 +174,7 @@ QProgressBar {
     color: transparent;
 }
 QProgressBar::chunk {
-    background: qlineargradient(x1:0,y1:0,x2:1,y2:0,
-        stop:0 #7c6af7, stop:1 #a78bfa);
+    background: #1a1a2e;
     border-radius: 4px;
 }
 /* ── Tabs ── */
@@ -200,7 +199,7 @@ QTabBar::tab:hover:!selected { color: #c8c8e8; }
 QTextEdit {
     background: #141428;
     border: 1px solid #2e2e4e;
-    border-radius: 8px;
+    border-radius: 3px;
     color: #e2e8f0;
     font-family: 'Consolas', 'JetBrains Mono', monospace;
     font-size: 12px;
@@ -211,7 +210,7 @@ QTextEdit {
 QMenu {
     background: #1a1a2e;
     border: 1px solid #2e2e4e;
-    border-radius: 8px;
+    border-radius: 3px;
     padding: 4px;
     color: #e2e8f0;
 }
@@ -231,7 +230,7 @@ QLabel#event_badge {
     background: #4ade8030;
     color: #4ade80;
     border: 1px solid #4ade8050;
-    border-radius: 10px;
+    border-radius: 4px;
     padding: 2px 8px;
     font-size: 11px;
     font-weight: 600;
@@ -240,7 +239,7 @@ QLabel#event_badge_warn {
     background: #fbbf2430;
     color: #fbbf24;
     border: 1px solid #fbbf2450;
-    border-radius: 10px;
+    border-radius: 4px;
     padding: 2px 8px;
     font-size: 11px;
     font-weight: 600;
@@ -679,29 +678,43 @@ class DashboardTab(QWidget):
         self._history = history
         self._build()
         self.refresh()
+        # Auto-refresh every 3 seconds to ensure stats update
+        self._timer = QTimer(self)
+        self._timer.timeout.connect(self.refresh)
+        self._timer.start(3000)
 
     def _build(self):
         root = QVBoxLayout(self)
         root.setContentsMargins(28, 24, 28, 24)
         root.setSpacing(20)
 
-        # Title
+        # Title with refresh button
+        title_row = QHBoxLayout()
         title = QLabel(f"Welcome, {self._conn.username}")
         title.setStyleSheet("font-size:20px; font-weight:700; color:#e2e8f0;")
-        root.addWidget(title)
+        title_row.addWidget(title)
+        title_row.addStretch()
+
+        self._refresh_btn = QPushButton("⟳ Refresh")
+        self._refresh_btn.setFixedHeight(32)
+        self._refresh_btn.setFixedWidth(100)
+        self._refresh_btn.clicked.connect(self.refresh)
+        title_row.addWidget(self._refresh_btn)
+        root.addLayout(title_row)
         sub = QLabel(f"Connected to {self._conn.host}:{self._conn.port}")
         sub.setStyleSheet("color:#7878a0; font-size:12px; margin-top:-14px;")
         root.addWidget(sub)
 
-        # Stat cards
+        # Stat cards with refresh button
         cards_row = QHBoxLayout()
         cards_row.setSpacing(12)
-        self._c_size  = StatCard("💾", "Storage used",     "—", C["cyan"])
-        self._c_files = StatCard("📄", "Files",            "—", C["green"])
-        self._c_dirs  = StatCard("📁", "Folders",          "—", C["yellow"])
-        self._c_sess  = StatCard("👥", "Active sessions",  "—", C["accent"])
+        self._c_size  = StatCard("💾", "Storage used",     "0 B", C["cyan"])
+        self._c_files = StatCard("📄", "Files",            "0", C["green"])
+        self._c_dirs  = StatCard("📁", "Folders",          "0", C["yellow"])
+        self._c_sess  = StatCard("👥", "Active sessions",  "0", C["accent"])
         for c in (self._c_size, self._c_files, self._c_dirs, self._c_sess):
             cards_row.addWidget(c)
+
         root.addLayout(cards_row)
 
         # Middle row: mini pie + recent transfers
@@ -766,12 +779,28 @@ class DashboardTab(QWidget):
 
     def _update(self, result):
         info, status = result
-        used = info.get("total_size", 0)
-        fc   = info.get("file_count", 0)
-        dc   = info.get("dir_count",  0)
-        sess = status.get("active_sessions", "—")
+
+        # Debug: print what server returned (remove in production)
+        print(f"[DASHBOARD DEBUG] info={info}, status={status}")
+
+        # Handle different possible key names from server
+        used = info.get("total_size", info.get("used", info.get("size", 0)))
+        fc   = info.get("file_count", info.get("files", 0))
+        dc   = info.get("dir_count", info.get("dirs", 0))
+        sess = status.get("active_sessions", status.get("sessions", status.get("active", 0)))
+
+        # Fallback: if server returns 0, try to get from file list
+        if used == 0 and hasattr(self._conn, '_last_file_list'):
+            try:
+                files = self._conn._last_file_list
+                used = sum(f.get("size", 0) for f in files if f.get("type") == "file")
+                fc = sum(1 for f in files if f.get("type") == "file")
+                dc = sum(1 for f in files if f.get("type") == "dir")
+            except Exception:
+                pass
+
         cap  = 1024 * 1024 * 1024   # assume 1 GB cap display
-        pct  = min(100, int(used / cap * 100))
+        pct  = min(100, int(used / cap * 100)) if cap > 0 else 0
 
         self._c_size.set_value(fmt_size(used))
         self._c_files.set_value(str(fc))
@@ -993,6 +1022,7 @@ class FilesTab(QWidget):
 
     def _populate(self, files: list[dict]):
         self._files = files
+        self._conn._last_file_list = files  # Store for dashboard fallback
         self._filter(self._search.text())
         total = len(files)
         dirs  = sum(1 for f in files if f["type"] == "dir")
@@ -1628,13 +1658,13 @@ class AdminTab(QWidget):
         u_hdr.addWidget(u_title)
         u_hdr.addStretch()
 
-        add_btn = QPushButton("➕  Add User")
+        add_btn = QPushButton("Add User")
         add_btn.setObjectName("success")
         add_btn.setFixedHeight(28)
         add_btn.clicked.connect(self._add_user)
         u_hdr.addWidget(add_btn)
 
-        del_btn = QPushButton("🗑  Remove")
+        del_btn = QPushButton("Remove")
         del_btn.setObjectName("danger")
         del_btn.setFixedHeight(28)
         del_btn.clicked.connect(self._remove_user)
@@ -1930,226 +1960,14 @@ class SearchTab(QWidget):
 # ─────────────────────────────────────────────
 #  LIVE EVENTS TAB  (real-time server push)
 # ─────────────────────────────────────────────
-class LiveEventsTab(QWidget):
-    new_event = pyqtSignal(dict)
-
-    def __init__(self, conn: ServerConnection):
-        super().__init__()
-        self._conn = conn
-        self._events = []
-        self._listener_thread = None
-        self._running = False
-        self.new_event.connect(self._add_event_row)
-        self._build()
-
-    def _build(self):
-        root = QVBoxLayout(self)
-        root.setContentsMargins(24, 20, 24, 20)
-        root.setSpacing(14)
-
-        hdr = QHBoxLayout()
-        title = QLabel("Live Events")
-        title.setStyleSheet("font-size:18px; font-weight:700;")
-        hdr.addWidget(title)
-        hdr.addStretch()
-
-        self._status_badge = QLabel("● Disconnected")
-        self._status_badge.setObjectName("event_badge_warn")
-        hdr.addWidget(self._status_badge)
-
-        self._sub_btn = QPushButton("Subscribe")
-        self._sub_btn.setObjectName("success")
-        self._sub_btn.setFixedHeight(28)
-        self._sub_btn.clicked.connect(self._toggle_subscribe)
-        hdr.addWidget(self._sub_btn)
-
-        clear_btn = QPushButton("Clear")
-        clear_btn.setFixedHeight(28)
-        clear_btn.clicked.connect(self._clear)
-        hdr.addWidget(clear_btn)
-        root.addLayout(hdr)
-
-        sub = QLabel("Real-time notifications when files are uploaded, deleted, or users connect")
-        sub.setStyleSheet("color:#7878a0; font-size:12px; margin-top:-10px;")
-        root.addWidget(sub)
-
-        self._table = QTableWidget(0, 4)
-        self._table.setHorizontalHeaderLabels(["Time", "Event", "File / Info", "User"])
-        self._table.horizontalHeader().setSectionResizeMode(2, QHeaderView.ResizeMode.Stretch)
-        self._table.setColumnWidth(0, 140)
-        self._table.setColumnWidth(1, 130)
-        self._table.setColumnWidth(3, 100)
-        self._table.verticalHeader().setVisible(False)
-        self._table.setEditTriggers(QAbstractItemView.EditTrigger.NoEditTriggers)
-        self._table.setSelectionMode(QAbstractItemView.SelectionMode.NoSelection)
-        self._table.setAlternatingRowColors(True)
-        self._table.setShowGrid(False)
-        root.addWidget(self._table)
-
-    def _toggle_subscribe(self):
-        if self._running:
-            self._running = False
-            self._sub_btn.setText("Subscribe")
-            self._status_badge.setText("● Disconnected")
-            self._status_badge.setObjectName("event_badge_warn")
-            self._status_badge.setStyle(self._status_badge.style())
-        else:
-            self._running = True
-            self._sub_btn.setText("Unsubscribe")
-            self._status_badge.setText("● Live")
-            self._status_badge.setObjectName("event_badge")
-            self._status_badge.setStyle(self._status_badge.style())
-            self._start_listener()
-
-    def _start_listener(self):
-        # Subscribe on the connection (opens server-push channel)
-        def listen():
-            try:
-                resp = self._conn._subscribe_and_listen(self._emit_event,
-                                                         lambda: self._running)
-            except Exception as e:
-                QTimer.singleShot(0, lambda: self._status_badge.setText(f"● Error: {e}"))
-        self._listener_thread = threading.Thread(target=listen, daemon=True)
-        self._listener_thread.start()
-
-    def _emit_event(self, event: dict):
-        self.new_event.emit(event)
-
-    def _add_event_row(self, event: dict):
-        self._events.insert(0, event)
-        r = 0
-        self._table.insertRow(r)
-        self._table.setRowHeight(r, 34)
-
-        ts = time.strftime("%H:%M:%S", time.localtime(event.get("ts", time.time())))
-        self._table.setItem(r, 0, QTableWidgetItem(ts))
-
-        ev_type = event.get("event", "unknown")
-        ev_item = QTableWidgetItem(ev_type)
-        color = C["green"] if "upload" in ev_type else                 C["red"]   if "delete" in ev_type else                 C["cyan"]  if "online" in ev_type else C["muted"]
-        ev_item.setForeground(QColor(color))
-        self._table.setItem(r, 1, ev_item)
-
-        data = event.get("data", {})
-        info = data.get("filename", data.get("username", ""))
-        self._table.setItem(r, 2, QTableWidgetItem(info))
-        self._table.setItem(r, 3, QTableWidgetItem(data.get("username", data.get("uploader", ""))))
-
-    def _clear(self):
-        self._events.clear()
-        self._table.setRowCount(0)
-
-    def stop(self):
-        self._running = False
 
 
-# ─────────────────────────────────────────────
-#  LOG VIEWER TAB  (admin only)
-# ─────────────────────────────────────────────
-class LogViewerTab(QWidget):
-    def __init__(self, conn: ServerConnection):
-        super().__init__()
-        self._conn = conn
-        self._build()
-        self.refresh()
-
-    def _build(self):
-        root = QVBoxLayout(self)
-        root.setContentsMargins(16, 16, 16, 16)
-        root.setSpacing(10)
-
-        hdr = QHBoxLayout()
-        title = QLabel("Server Log")
-        title.setStyleSheet("font-size:18px; font-weight:700;")
-        hdr.addWidget(title)
-        hdr.addStretch()
-
-        self._lines_spin = QLineEdit("100")
-        self._lines_spin.setFixedWidth(60)
-        self._lines_spin.setPlaceholderText("Lines")
-        hdr.addWidget(QLabel("Lines:"))
-        hdr.addWidget(self._lines_spin)
-
-        ref_btn = QPushButton("⟳ Refresh")
-        ref_btn.setFixedHeight(28)
-        ref_btn.clicked.connect(self.refresh)
-        hdr.addWidget(ref_btn)
-
-        auto_btn = QPushButton("⏱ Auto (5s)")
-        auto_btn.setFixedHeight(28)
-        auto_btn.setCheckable(True)
-        auto_btn.toggled.connect(self._toggle_auto)
-        hdr.addWidget(auto_btn)
-
-        self._filter = QLineEdit()
-        self._filter.setPlaceholderText("Filter log…")
-        self._filter.setFixedWidth(160)
-        self._filter.textChanged.connect(self._apply_filter)
-        hdr.addWidget(self._filter)
-        root.addLayout(hdr)
-
-        self._log_view = QTextEdit()
-        self._log_view.setObjectName("logview")
-        self._log_view.setReadOnly(True)
-        self._log_view.setFont(QFont("Consolas", 10))
-        root.addWidget(self._log_view)
-
-        self._raw_lines = []
-        self._timer = QTimer()
-        self._timer.timeout.connect(self.refresh)
-
-    def _toggle_auto(self, checked: bool):
-        if checked:
-            self._timer.start(5000)
-        else:
-            self._timer.stop()
-
-    def refresh(self):
-        try:
-            n = int(self._lines_spin.text())
-        except ValueError:
-            n = 100
-        def fetch(): return self._conn.get_log(n)
-        def done(lines):
-            self._raw_lines = lines
-            self._apply_filter(self._filter.text())
-        run_async(fetch, on_done=done, on_error=lambda e: None)
-
-    def _apply_filter(self, query: str):
-        q = query.lower()
-        filtered = [l for l in self._raw_lines if not q or q in l.lower()]
-        # Colorize lines
-        html = []
-        for line in filtered:
-            esc = line.replace("&","&amp;").replace("<","&lt;").replace(">","&gt;")
-            if "ERROR" in line:
-                esc = f'<span style="color:#f87171;">{esc}</span>'
-            elif "WARNING" in line or "FAIL" in line or "RATE" in line:
-                esc = f'<span style="color:#fbbf24;">{esc}</span>'
-            elif "AUTH OK" in line or "UPLOAD" in line or "DOWNLOAD" in line:
-                esc = f'<span style="color:#4ade80;">{esc}</span>'
-            elif "DELETE" in line or "CLOSE" in line:
-                esc = f'<span style="color:#f87171;">{esc}</span>'
-            elif "CONNECT" in line:
-                esc = f'<span style="color:#38bdf8;">{esc}</span>'
-            else:
-                esc = f'<span style="color:#7878a0;">{esc}</span>'
-            html.append(esc)
-        self._log_view.setHtml("<br>".join(html) if html else "<span style='color:#3e3e5e;'>No log entries</span>")
-        # Scroll to bottom
-        sb = self._log_view.verticalScrollBar()
-        sb.setValue(sb.maximum())
-
-
-# ─────────────────────────────────────────────
-#  MAIN WINDOW
-# ─────────────────────────────────────────────
 class MainWindow(QMainWindow):
     def __init__(self, conn: ServerConnection):
         super().__init__()
         self._conn    = conn
         self._history: list[dict] = []
-        self.setWindowTitle(f"File Server — {conn.username}@{conn.host}:{conn.port}")
+        self.setWindowTitle(f"Zoho File Server — {conn.username}")
         self.resize(1100, 700)
         self.setMinimumSize(800, 520)
         self._build()
@@ -2169,8 +1987,8 @@ class MainWindow(QMainWindow):
         tb_lay = QHBoxLayout(topbar)
         tb_lay.setContentsMargins(16, 0, 16, 0)
 
-        logo = QLabel("📡  File Server")
-        logo.setStyleSheet("font-size:15px; font-weight:700; color:#7c6af7;")
+        logo = QLabel("Zoho File Server")
+        logo.setStyleSheet("font-size:14px; font-weight:600; color:#e2e8f0;")
         tb_lay.addWidget(logo)
 
         info = QLabel(f"{self._conn.host}:{self._conn.port}  ·  {self._conn.username}")
@@ -2178,13 +1996,13 @@ class MainWindow(QMainWindow):
         tb_lay.addWidget(info)
         tb_lay.addStretch()
 
-        changepw_btn = QPushButton("🔑  Change Password")
+        changepw_btn = QPushButton("Change Password")
         changepw_btn.clicked.connect(self._change_pw)
-        logout_btn   = QPushButton("⏻  Logout")
+        logout_btn   = QPushButton("Logout")
         logout_btn.setObjectName("danger")
         logout_btn.clicked.connect(self._logout)
 
-        shared_btn = QPushButton("🔗  Open Shared")
+        shared_btn = QPushButton("Open Shared")
         shared_btn.clicked.connect(self._open_shared)
 
         for b in (shared_btn, changepw_btn, logout_btn):
@@ -2201,20 +2019,16 @@ class MainWindow(QMainWindow):
         self._files_tab  = FilesTab(self._conn, self._history, self._dash_tab)
         self._hist_tab   = HistoryTab(self._history)
         self._search_tab = SearchTab(self._conn, self._files_tab)
-        self._live_tab   = LiveEventsTab(self._conn)
 
         self._tabs.addTab(self._dash_tab,   "  Dashboard  ")
         self._tabs.addTab(self._files_tab,  "  Files  ")
         self._tabs.addTab(self._search_tab, "  🔍 Search  ")
         self._tabs.addTab(self._hist_tab,   "  History  ")
-        self._tabs.addTab(self._live_tab,   "  ⚡ Live  ")
 
         # Admin-only tabs
         if self._conn.username == "admin":
             self._admin_tab = AdminTab(self._conn)
-            self._log_tab   = LogViewerTab(self._conn)
             self._tabs.addTab(self._admin_tab, "  ⚙ Admin  ")
-            self._tabs.addTab(self._log_tab,   "  📋 Log  ")
 
         self._tabs.currentChanged.connect(self._on_tab_change)
 
@@ -2225,10 +2039,12 @@ class MainWindow(QMainWindow):
     def _on_tab_change(self, idx: int):
         tab = self._tabs.widget(idx)
         name = self._tabs.tabText(idx).strip()
-        if name == "Dashboard":  self._dash_tab.refresh()
+        if name == "Dashboard":  
+            self._dash_tab.refresh()
+            # Force a second refresh after 1 second to ensure data loads
+            QTimer.singleShot(1000, self._dash_tab.refresh)
         if name == "History":    self._hist_tab.refresh()
         if name == "⚙ Admin" and hasattr(self, "_admin_tab"):  self._admin_tab.refresh()
-        if name == "📋 Log"   and hasattr(self, "_log_tab"):    self._log_tab.refresh()
 
     def _change_pw(self):
         ChangePasswordDialog(self, self._conn).exec()
@@ -2301,7 +2117,6 @@ class MainWindow(QMainWindow):
 
     def closeEvent(self, e):
         try:
-            if hasattr(self, "_live_tab"): self._live_tab.stop()
             self._conn.disconnect()
         except Exception: pass
         e.accept()

@@ -280,9 +280,9 @@ class ServerConnection:
             confirm = self._recv_line()
         return confirm
 
-    # alias
-    def disk_info(self) -> dict:
-        return self.diskinfo()
+    # alias (corrected)
+    def diskinfo(self) -> dict:
+        return self.disk_info()
 
     def _subscribe_and_listen(self, callback, running_fn):
         """
@@ -334,4 +334,3 @@ class ServerConnection:
                 break
         try: sock.sendall(b"QUIT\n"); sock.close()
         except: pass
-

@@ -198,3 +198,45 @@
 2026-05-28 01:09:15,013  INFO      Starting FILESERVER/2.0 on 0.0.0.0:5000
 2026-05-28 01:09:15,013  INFO        TLS=False  Quota=0MB  Versioning=ON  Compression=ON
 2026-05-28 01:09:15,013  INFO        Features: share_links rate_limit live_events checksum copy search roles
+2026-05-28 01:13:03,228  INFO      Starting FILESERVER/2.0 on 0.0.0.0:5000
+2026-05-28 01:13:03,229  INFO        TLS=False  Quota=0MB  Versioning=ON  Compression=ON
+2026-05-28 01:13:03,229  INFO        Features: share_links rate_limit live_events checksum copy search roles
+2026-05-30 00:01:55,557  INFO      Starting FILESERVER/2.0 on 0.0.0.0:5000
+2026-05-30 00:01:55,559  INFO        TLS=False  Quota=0MB  Versioning=ON  Compression=ON
+2026-05-30 00:01:55,559  INFO        Features: share_links rate_limit live_events checksum copy search roles
+2026-05-30 00:02:06,424  WARNING   [AUTH FAIL] 127.0.0.1 user=admin
+2026-05-30 00:02:06,425  INFO      [CLOSE] 127.0.0.1 user=None
+2026-05-30 00:02:11,875  INFO      [AUTH OK] 127.0.0.1 -> admin role=user
+2026-05-30 00:02:33,318  INFO      [UPLOAD] 127.0.0.1/admin -> Copy of Cattle Breed Classifier - Colab.pdf (685314B) md5=4f5fdfae
+2026-05-30 00:02:40,934  INFO      [UPLOAD] 127.0.0.1/admin -> HWI Collated Mock Question - SET 2.pdf (1351753B) md5=c2a2e8e8
+2026-05-30 00:02:45,550  INFO      [UPLOAD] 127.0.0.1/admin -> Question Bank- West.pdf (6788662B) md5=180b292d
+2026-05-30 00:02:54,064  INFO      [DOWNLOAD] 127.0.0.1/admin <- HWI Collated Mock Question - SET 2.pdf gz=False
+2026-05-30 00:03:00,365  INFO      [DOWNLOAD] 127.0.0.1/admin <- Copy of Cattle Breed Classifier - Colab.pdf gz=False
+2026-05-30 00:04:10,605  INFO      [SHARELINK] admin shared HWI Collated Mock Question - SET 2.pdf -> 09e934e1-3b2
+2026-05-30 00:18:34,155  INFO      [DISCONNECT] 127.0.0.1
+2026-05-30 00:18:34,156  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-30 00:18:48,353  INFO      [AUTH OK] 127.0.0.1 -> admin role=user
+2026-05-30 00:21:11,640  INFO      [DISCONNECT] 127.0.0.1
+2026-05-30 00:21:11,641  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-30 00:21:22,743  INFO      [AUTH OK] 127.0.0.1 -> admin role=user
+2026-05-30 00:23:53,260  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-30 00:24:02,233  INFO      [AUTH OK] 127.0.0.1 -> admin role=user
+2026-05-30 00:24:44,574  INFO      Server stopped.
+2026-05-30 00:24:46,427  INFO      Starting FILESERVER/2.0 on 0.0.0.0:5000
+2026-05-30 00:24:46,427  INFO        TLS=False  Quota=0MB  Versioning=ON  Compression=ON
+2026-05-30 00:24:46,427  INFO        Features: share_links rate_limit live_events checksum copy search roles
+2026-05-30 00:25:03,515  INFO      [AUTH OK] 127.0.0.1 -> admin role=user
+2026-05-30 00:25:48,672  INFO      [UPLOAD] 127.0.0.1/admin -> HWI Collated Mock Question - SET 2.pdf (1351753B) md5=c2a2e8e8
+2026-05-30 00:25:58,284  INFO      [UPLOAD] 127.0.0.1/admin -> HWI Collated Mock Questions - SET 1.pdf (4612525B) md5=2c57d0c3
+2026-05-30 00:40:30,549  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-30 00:40:34,891  INFO      Server stopped.
+2026-05-30 00:40:36,051  INFO      Starting FILESERVER/2.0 on 0.0.0.0:5000
+2026-05-30 00:40:36,051  INFO        TLS=False  Quota=0MB  Versioning=ON  Compression=ON
+2026-05-30 00:40:36,052  INFO        Features: share_links rate_limit live_events checksum copy search roles
+2026-05-30 00:40:47,363  INFO      [AUTH OK] 127.0.0.1 -> admin role=user
+2026-05-30 00:41:24,919  INFO      [UPLOAD] 127.0.0.1/admin -> 4f84d19c-159d-4200-8536-f0cde45b4517.pdf (187320B) md5=4f5c32ff
+2026-05-30 00:43:32,528  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-30 00:43:44,501  INFO      [AUTH OK] 127.0.0.1 -> admin role=user
+2026-05-30 00:48:56,607  INFO      [CLOSE] 127.0.0.1 user=admin
+2026-05-30 00:49:16,174  INFO      [AUTH OK] 127.0.0.1 -> admin role=user
+2026-05-30 00:56:29,581  INFO      [CLOSE] 127.0.0.1 user=admin
