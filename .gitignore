@@ -1,15 +1,5 @@
-cd E:\Zoho
-echo __pycache__/ > .gitignore
-echo *.pyc >> .gitignore
-echo dist/ >> .gitignore
-echo build/ >> .gitignore
-echo *.spec >> .gitignore
-echo *.exe >> .gitignore
-echo *.log >> .gitignore
-echo users.json >> .gitignore
-echo client_config.json >> .gitignore
-echo share_links.json >> .gitignore
-echo shared_files/ >> .gitignore
-echo .versions/ >> .gitignore
-echo node_modules/ >> .gitignore
-echo mnt/ >> .gitignore
+__pycache__/ 
+.versions/ 
+shared_files/ 
+*.log 
+*.pyc 
